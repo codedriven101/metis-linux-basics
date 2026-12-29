@@ -1,8 +1,10 @@
-# push tag（例如 v1.0.0）時 build 並推送到 ghcr.io/<owner>/<repo>:<tag>，job summary 印出 image@sha256:...
+# push tag 時 build：v1.0.0 用根目錄的範例，metis-linux-1-v1.0.0 用 levels/metis-linux-1，
+# 推成 ghcr.io/<owner>/metis-linux-1:v1.0.0。
+# build 並推送到 ghcr.io/<owner>/<repo>:<tag>，job summary 印出 image@sha256:...
 name: build-image
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'metis-linux-*-v*']
 permissions:
   contents: read
   packages: write
@@ -17,13 +19,22 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: |
+          case "$GITHUB_REF_NAME" in
+            v*) dir=. name="${GITHUB_REPOSITORY#*/}" tag="$GITHUB_REF_NAME" ;;
+            *) name="${GITHUB_REF_NAME%-v*}" dir="levels/$name" tag="v${GITHUB_REF_NAME##*-v}" ;;
+          esac
+          test -f "$dir/Dockerfile"
+          image="ghcr.io/$GITHUB_REPOSITORY_OWNER/$name"
+          echo "image=${image,,}" >> "$GITHUB_OUTPUT"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - id: push
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ${{ steps.meta.outputs.dir }}
           push: true
-          tags: ${{ steps.meta.outputs.image }}:${{ github.ref_name }}
+          tags: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
       - name: Print pinned image
         run: |
           echo "### Image" >> "$GITHUB_STEP_SUMMARY"

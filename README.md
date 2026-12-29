@@ -4,6 +4,14 @@
 
 這個 repo 也是「Linux 主機」關卡的範本：照著改 `Dockerfile` 與 `home/` 裡的檔案，就能做出自己的題目。
 
+## Linux 入門系列
+
+`levels/` 是一系列關卡的映像，每關一個目錄。推 tag `<目錄名稱>-v<版本>` 就會建置那一關，例如 `metis-linux-1-v1.0.0` 會產生 `ghcr.io/codedriven101/metis-linux-1:v1.0.0`。
+
+| 關卡 | 內容 |
+| :-- | :-- |
+| `metis-linux-1` | 檔案與目錄：`pwd`、`ls`、`cd`、`cat`、`mkdir`、`cp`、`mv`、`rm` |
+
 ## 映像
 
 ```
