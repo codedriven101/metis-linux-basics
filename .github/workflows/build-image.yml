@@ -1,10 +1,10 @@
-# push tag 時 build：v1.0.0 用根目錄的範例，metis-linux-1-v1.0.0 用 levels/metis-linux-1，
-# 推成 ghcr.io/<owner>/metis-linux-1:v1.0.0。
+# push tag 時 build：v1.0.0 用根目錄的範例，linux-basic-1-v1.0.0 用 levels/linux-basic-1，
+# 推成 ghcr.io/<owner>/linux-basic-1:v1.0.0。
 # build 並推送到 ghcr.io/<owner>/<repo>:<tag>，job summary 印出 image@sha256:...
 name: build-image
 on:
   push:
-    tags: ['v*', 'metis-linux-*-v*']
+    tags: ['v*', 'linux-basic-*-v*']
 permissions:
   contents: read
   packages: write

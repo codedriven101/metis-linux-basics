@@ -3,11 +3,11 @@
 FROM debian:stable-slim
 # 中文檔案內容要能正常顯示
 ENV LANG=C.UTF-8
-RUN useradd -m -s /bin/bash student
-COPY --chown=student:student files/home/ /home/student/
+RUN useradd -m -s /bin/bash user
+COPY --chown=user:user files/home/ /home/user/
 COPY files/site/ /srv/site/
 # 檢查腳本比對用的原檔；學生改壞或刪錯時也能從這裡複製回來
 RUN mkdir /opt/original \
- && cp /home/student/docs/server.txt /home/student/downloads/repot.txt /home/student/downloads/photo-list.txt /opt/original/ \
+ && cp /home/user/docs/server.txt /home/user/downloads/repot.txt /home/user/downloads/photo-list.txt /opt/original/ \
  && chmod 755 /opt/original && chmod 644 /opt/original/*
-WORKDIR /home/student
+WORKDIR /home/user
