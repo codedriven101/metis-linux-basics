@@ -11,6 +11,10 @@
 | 關卡 | 內容 |
 | :-- | :-- |
 | `linux-basic-1` | 檔案與目錄：`pwd`、`ls`、`cd`、`cat`、`mkdir`、`cp`、`mv`、`rm` |
+| `linux-basic-2` | 檔案閱讀與搜尋：`head`、`tail`、`less`、`find` |
+| `linux-basic-3` | 文字搜尋：`grep` |
+| `linux-basic-4` | 管線與重新導向：`>`、`>>`、`2>`、`\|`、`wc`、`sort`、`uniq` |
+| `linux-basic-5` | 權限：`ls -l`、`id`、`chmod` |
 
 ## 映像
 
